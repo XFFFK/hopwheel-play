@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last Stop · A story in two endings</title>
+<meta name="description" content="On her last shift driving the number 17, Mom asks me to call a stop that has two names. A choice and two endings.">
+<style>
+:root{--paper:#f8eed5;--ink:#112f33;--red:#a23725;--teal:#0f5958;--sun:#ffc25d;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:#092329;color:var(--paper);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1040px;margin:auto;padding:3.6vh 26px 25px}
+header,footer,.meta,.ticket,.bar,summary{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:18px;font-size:13px;letter-spacing:.1em}
+.logo{display:flex;align-items:center;gap:12px;font-weight:650}
+.logo b{color:var(--ink);font:bold 21px/1.4 monospace;background:var(--sun);padding:0 9px;border-radius:3px}
+#clock{font:14px monospace;letter-spacing:.08em;color:var(--sun)}
+article{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);background:var(--paper);color:var(--ink);border-radius:9px;overflow:hidden}
+.scene{display:flex;flex-direction:column;position:relative;min-height:540px;background:#112e3e}
+h1{font:800 clamp(38px,5vw,66px)/1.23 "Songti SC",SimSun,serif;letter-spacing:.12em;margin:0}
+.artname{position:absolute;top:9%;left:9%;color:var(--paper)}
+.artname p{margin:10px 0 0 2px;text-transform:uppercase;color:#fed385;font:13px monospace;letter-spacing:.2em}
+svg{width:100%;height:100%;inset:0;position:absolute}
+.text{display:flex;flex-direction:column;padding:30px clamp(26px,4vw,46px) 24px}
+.meta{font-weight:650;color:var(--teal);font-size:13px;letter-spacing:.09em}
+.ticket{border-top:1px dashed #b8ae95;padding-top:15px;margin-top:24px;font:13px/1.6 monospace}
+#trail{letter-spacing:.06em;color:var(--red);font-weight:bolder}
+h2{font:750 29px/1.4 "Songti SC",SimSun,serif;margin:22px 0 9px;outline:0}
+#lines p{margin:0 0 13px;font-size:17px;line-height:1.85}
+#options{display:grid;gap:10px;margin-top:auto;padding-top:11px}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+.pick{padding:13px 14px;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid #658480;border-radius:5px;background:transparent;color:var(--ink);font-size:16px}
+.pick strong{font:bold 15px monospace;color:var(--red)}
+.pick span{margin-left:auto}
+.pick:hover,.pick:focus-visible{background:var(--teal);color:white}
+.pick:hover strong,.pick:focus-visible strong{color:var(--sun)}
+.back{padding:6px 0;background:none;color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #dd8137;outline-offset:3px}
+button[disabled]{opacity:.52;cursor:default;text-decoration:none}
+details{margin-top:18px;border:1px solid #31545a;border-radius:6px;color:#c2dad7}
+summary{padding:12px 17px;font-size:14px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--sun)}details[open] summary:after{content:"－"}
+.inside{padding:2px 17px 17px}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left;margin:4px 0 12px}
+th,td{border-bottom:1px solid #36565c;vertical-align:top;padding:9px 6px}th{color:var(--sun)}td:first-child{font-family:monospace;white-space:nowrap}
+.bar{font-size:13px;flex-wrap:wrap}.bar button{border-radius:4px;background:#c8e2d9;color:var(--ink);padding:8px 12px}
+footer{font-size:12px;margin-top:16px;color:#a3c4c5;flex-wrap:wrap}a{color:#c0dbd2;text-underline-offset:4px}
+@media(max-width:780px){
+main{max-width:550px;padding:15px 13px}article{display:block}header{font-size:12px;margin-bottom:11px}
+.scene{min-height:0;height:clamp(149px,49vw,240px)}.scene svg{object-fit:cover}
+.artname{top:9%;left:6%;text-shadow:1px 2px 5px #0b202b}.artname p{margin:5px 0;font-size:10px}h1{font-size:clamp(25px,7vw,34px)}
+.text{padding:17px 20px 10px}h2{font-size:24px;margin:12px 0 7px}#lines p{font-size:16px;line-height:1.7;margin-bottom:9px}
+.pick{font-size:15px;padding:11px 12px}#options{padding-top:4px;gap:8px}.ticket{padding-top:5px;margin-top:13px}
+details{margin-top:12px}.inside{padding:0 10px 14px}th,td{font-size:13px;padding:8px 3px}
+footer{margin:12px 4px;gap:6px 14px}.meta{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){#story{animation:arrive .23s ease-out}@keyframes arrive{from{opacity:.62;transform:translateY(3px)}}}
+h1,h2,#lines p{font-family:Georgia,'Times New Roman',serif;letter-spacing:normal}h1{letter-spacing:-.045em}h2{font-size:clamp(26px,3vw,34px);line-height:1.15;margin:16px 0 22px}#lines p{font-size:19px;line-height:1.54;margin:0 0 16px}#lines p:first-child{font-weight:bold}#station{scroll-margin-top:32px}#trail{letter-spacing:.01em}.meta{text-transform:uppercase;letter-spacing:.04em}.scene{overflow:hidden}
+@media(min-width:781px){article{overflow:visible;background:linear-gradient(to right,#112e3e 46%,var(--paper) 46%)}.scene{position:sticky;top:10px;align-self:start;height:min(84vh,650px);border-radius:8px 0 0 8px}.artname{left:7%;top:7%}.text{padding:30px clamp(23px,3.6vw,42px)}}
+@media(max-width:780px){#lines p{font-size:18px;line-height:1.48;margin-bottom:13px}.artname{top:8%}.artname p{letter-spacing:.07em}.meta{font-size:11px}.pick{min-height:50px}#station{scroll-margin-top:18px}}
+</style>
+<main>
+<header><span class="logo"><b>17</b> NIGHT SERVICE</span><span id="clock">22:48</span></header>
+<article>
+<div class="scene">
+<svg id="street" viewBox="0 0 470 540" role="img" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#102739"/><stop offset=".56" stop-color="#467888"/><stop offset=".72" stop-color="#fd9462"/><stop offset="1" stop-color="#eab076"/></linearGradient>
+<linearGradient id="lane" x2="0" y2="1"><stop stop-color="#153842"/><stop offset="1" stop-color="#0a232e"/></linearGradient>
+<linearGradient id="pane" x2=".08" y2="1"><stop stop-color="#f2954c"/><stop offset=".63" stop-color="#ffdb91"/><stop offset="1" stop-color="#c07145"/></linearGradient>
+<pattern id="lit" height="27" width="30" patternUnits="userSpaceOnUse"><rect x="11" y="6" width="8" height="13" fill="#ffc77e" opacity=".66"/><path d="M1 7h6v11H1z" fill="#0d2936"/></pattern>
+<g id="wheel"><circle r="33" fill="#091e29"/><circle r="21" fill="#385662"/><circle r="12" fill="#142b33" stroke="#bcaa80" stroke-width="2"/><circle r="6" fill="#a2ada4"/></g>
+<g id="light"><path d="M0 0v-185q0-20 22-20h44" stroke="#183339" stroke-width="6" fill="none"/><path d="M40-203h34" stroke="#fff4be" stroke-linecap="round" stroke-width="7"/><path d="M37-201h40l52 186h-147Z" fill="#ffda83" opacity=".09"/></g>
+</defs>
+<rect width="470" height="444" fill="url(#sky)"/>
+<circle cx="383" cy="96" r="27" fill="#f7e1ab"/>
+<g fill="#fff7d4"><circle cx="63" cy="27" r="1.7"/><circle cx="185" cy="177" r="1"/><circle cx="335" cy="56" r="1.2"/><circle cx="412" cy="39" r="1"/><circle cx="350" cy="126" r="2"/><circle cx="149" cy="212" r="2.2"/></g>
+<path d="M0 290l54-20 6-38h34v23h40v38h32v-26h38v20h46v-50h39v26h35v-30l80 32v46h66v120H0Z" fill="#295263"/>
+<path d="M-16 350v-55h40v-29l62 28v-29l62 28v8h73v125H-16ZM110 288l7-94h13l5 94m128 63V249h27v-23h53v-23h15v39h30v13h98v154H258Z" fill="#163747"/>
+<path d="M0 325h181v48H0zM301 263h150v56H301z" fill="url(#lit)"/>
+<path d="M119 219h11m-11-14h11" stroke="#d77960" stroke-width="8"/>
+<g fill="none" stroke="#092b36" stroke-width="1.6"><path d="M-38 156Q238 260 520 131"/><path d="M-49 147Q285 285 539 139"/></g>
+<rect y="399" width="470" height="166" fill="url(#lane)"/>
+<path d="m0 467 470 4M-20 488l468 3" stroke="#365765" stroke-width="3"/>
+<path d="M0 505h63m48-1h109m48 1h109m48 0h58" stroke="#c49c68" stroke-width="4" opacity=".8"/>
+<use href="#light" x="389" y="406"/>
+<ellipse cx="282" cy="439" rx="221" ry="15" fill="#081e27"/>
+<g id="bus">
+<rect x="68" y="284" width="365" height="137" rx="18" fill="#f5d694"/>
+<rect x="68" y="362" width="365" height="62" rx="11" fill="#b24d35"/>
+<rect x="68" y="353" width="365" height="24" fill="#fce4a7"/>
+<path d="M77 299h319q28 0 28 23v38H77Z" fill="#193a41"/>
+<rect x="86" y="305" width="45" height="47" rx="3" fill="url(#pane)"/>
+<rect x="138" y="305" width="49" height="47" rx="3" fill="url(#pane)"/>
+<rect x="193" y="305" width="46" height="47" rx="3" fill="url(#pane)"/>
+<rect x="245" y="305" width="44" height="47" rx="3" fill="url(#pane)"/>
+<rect x="295" y="305" width="41" height="47" rx="3" fill="url(#pane)"/>
+<rect x="390" y="305" width="28" height="47" rx="5" fill="url(#pane)"/>
+<path d="M88 350v-13q7-5 14 0v13m48 0v-13q8-5 15 0v13m33 0v-13q7-5 14 0v13m36 0v-13q7-5 14 0v13m35 0v-13q7-5 14 0v13" stroke="#644039" stroke-width="4" fill="#823f30"/>
+<g fill="#253841" id="rider"><circle cx="119" cy="326" r="8"/><circle cx="111" cy="322" r="4"/><path d="M108 352q1-24 12-20l9 14 2 6Z"/></g>
+<path d="M342 303h41v111h-41Z" fill="#132c32"/><path d="M346 309h14v77h-14zm19 0h14v77h-14z" fill="#ffc978"/>
+<path d="M68 381h270m47 0h48" stroke="#e88954" stroke-width="3"/>
+<path d="M68 418h272m45 0h50" stroke="#1e494e" stroke-width="11"/>
+<use href="#wheel" x="144" y="418"/><use href="#wheel" x="297" y="418"/>
+<path d="M192 397h75" stroke="#ffc364" stroke-width="4"/><circle cx="425" cy="398" r="7" fill="#fff8c2"/><rect x="68" y="390" width="6" height="13" rx="3" fill="#ff6b37"/>
+</g>
+<path d="M42 313v158" stroke="#071f28" stroke-width="8"/>
+<circle cx="42" cy="297" r="34" fill="#183b43" stroke="#f7de9e" stroke-width="4"/>
+<text x="42" y="309" font-family="monospace" font-weight="bold" font-size="33" fill="#ffe0a3" text-anchor="middle">17</text>
+<rect x="20" y="339" width="44" height="71" rx="4" fill="#f9e2b4" stroke="#1b3d43" stroke-width="4"/>
+<path d="M29 354h26m-26 10h26m-26 10h26m-26 10h26m-26 10h14" stroke="#895a3d" stroke-width="3"/>
+</svg>
+<div class="artname"><h1>Last Stop</h1><p>A story in two endings</p></div>
+</div>
+<div class="text">
+<div class="meta"><span id="station">Old mill</span><span id="step">One choice</span></div>
+<div id="story" aria-live="polite"><h2 tabindex="-1" id="heading">The night bus</h2><div id="lines"></div></div>
+<div id="options"></div>
+<div class="ticket"><span id="trail"></span><button class="back" disabled id="undo">Other route</button></div>
+</div>
+</article>
+<footer><span>Baimiao AI · Original story, illustration and code by AI</span><a href="https://xfffk.github.io/hopwheel-play/shorts/night-bus/">中文原版 ↗</a></footer>
+</main>
+<script>
+const scenes={
+ "s": {
+  "spot": "Route 17",
+  "title": "My mother’s first ride",
+  "body": [
+   "For the first time in thirty-one years, my mother has her pick of the passenger seats on the number 17.",
+   "She chooses the worst one. Back corner, right over the wheel, where a loose screw in the window frame will shake the fillings out of your teeth.",
+   "“Go on,” she says, nodding at the microphone. “Call my stop.”",
+   "We have twelve minutes before the depot shuts its gates. The rest of the passengers got off at the hospital. There’s a plastic bag of retirement presents on the driver’s seat, a big bunch of lilies and a little pink cake going soft in its box.",
+   "“Which stop?”",
+   "“This one.”",
+   "I pick up the microphone. It’s warm. There’s a strip of sticking plaster across the switch, with a tiny brown crescent where her thumbnail goes.",
+   "On the display above the windshield, a green H starts its slow walk across the black glass. Harbor Center. Three glass towers, a dentist, a place that charges eight dollars to put a boiled egg in your noodles.",
+   "On the display above the windshield, a green H starts its slow walk across the black glass. Harbor Center. Three glass towers, a dentist, a place that charges eight dollars to put a boiled egg in your noodles.",
+   "Under the glass, on a strip of card I can just see if I stand on tiptoe, somebody has written SUGAR MILL GATE in red felt pen. The M has four humps. It’s mine.",
+   "I was six when the sign broke. Mom gave me the pen and let me sit up front for the rest of the week.",
+   "In the mirror I see her straighten her good blouse. On her knees, held in both hands like a present she hasn’t decided whether to give me, is Dad’s old aluminum lunch tin.",
+   "The display comes round again. She’s waiting."
+  ],
+  "go": [
+   [
+    "Read the new name into the mic.",
+    "n"
+   ],
+   [
+    "Put the mic down. Call the old stop.",
+    "o"
+   ]
+  ]
+ },
+ "n": {
+  "spot": "Harbor Center",
+  "title": "A small repair",
+  "body": [
+   "“Harbor Center. Last stop. Please check you have all your belongings.”",
+   "Mom makes a circle with her thumb and forefinger. I bow. She does it again, harder. Then I read her lips.",
+   "Zero.",
+   "I walk down the aisle talking into the mic. At the front there’s a great wet doubling of my voice. Halfway down, somewhere around the yellow pole with the chewing gum on it, I go quiet.",
+   "“Since when?” she asks.",
+   "“At least since third grade.”",
+   "She looks up at the little grille above her head.",
+   "“But you never missed the stop. You used to fall asleep back here. I’d call it out specially for you.”",
+   "“You’d tap the brake twice. Just a little. Enough to make my forehead bump the glass.”",
+   "We sit there a minute. Then she sends me up front for the repair book.",
+   "Under LOCATION she writes Rear speaker. Under FAULT she writes No sound. The last box asks who reported it. She starts her employee number, scratches it out and puts Passenger.",
+   "At the depot gate, while the guard is looking for his keys, she glances up at me in the mirror.",
+   "I shut my eyes.",
+   "The glass comes up to kiss my forehead, twice."
+  ]
+ },
+ "o": {
+  "spot": "Sugar Mill Gate",
+  "title": "Two taps",
+  "body": [
+   "“Sugar Mill Gate!” I shout. “Night shift, keep those lunch tins handy!”",
+   "Clink.",
+   "Mom has a teaspoon up her sleeve. She’s tapped it against the lid of the tin.",
+   "“Your father used to do that when he got on. They’d all pile in through the back doors. You couldn’t see a thing past those white caps. But I could hear him.”",
+   "She slides over to the window. I sit beside her.",
+   "“How did he know you’d wait?”",
+   "“From the time the whistle blew, he needed forty seconds to get out here. I always gave him a minute.”",
+   "She hands me the spoon. I give the tin a good sharp knock.",
+   "“That’s him,” she says. “Now do you.”",
+   "I look at her.",
+   "“When the nursery closed early, he’d get you on his dinner break. You’d ride around on his shoulders in that paper hat they made you. I couldn’t pull away till I knew you were both on.”",
+   "She closes her hand over mine and brings the spoon down twice.",
+   "“Too loud,” I tell her. “I was only little.”",
+   "She lets go. I turn the spoon around and use the very tip of the handle. Two little ticks like a watch makes in a drawer.",
+   "Mom looks into the long, empty mirror above the driver’s seat.",
+   "“Right,” she tells it. “That’s everybody.”"
+  ]
+ }
+};
+const $=id=>document.getElementById(id), path=['s'], ends=Object.keys(scenes).filter(k=>!scenes[k].go);
+function paint(focus=true){
+ const k=path[path.length-1], v=scenes[k], finished=!v.go;
+ $('station').textContent=v.spot;
+ $('clock').textContent=['22:48','22:50'][path.length-1];
+ $('step').textContent=finished?'Ending '+(ends.indexOf(k)+1)+' of 2':'One choice';
+ $('heading').textContent=v.title;
+ $('lines').replaceChildren(...v.body.map(line=>{const p=document.createElement('p');p.textContent=line;return p}));
+ $('trail').textContent=finished?(k==='n'?'Route A':'Route B'):'2 min read';
+ $('undo').disabled=path.length===1;$('undo').hidden=path.length===1;
+ $('options').replaceChildren();
+ for(const [i,[caption,next]] of (v.go||[['Ride again','s']]).entries()){
+  const b=document.createElement('button');b.className='pick';
+  const ix=document.createElement('strong'),arr=document.createElement('span');
+  ix.textContent=finished?'↺':'AB'[i];arr.textContent='→';
+  ix.setAttribute('aria-hidden','true');arr.setAttribute('aria-hidden','true');
+  b.append(ix,document.createTextNode(caption),arr);
+  b.onclick=()=>{if(finished)path.splice(1);else path.push(next);paint()};
+  $('options').append(b);
+ }
+ if(focus){$('heading').focus({preventScroll:true});$('station').scrollIntoView({block:'start'})}
+}
+$('undo').onclick=()=>{if(path.length>1){path.pop();paint()}};
+const layout=()=>{$('street').setAttribute('viewBox',matchMedia('(max-width:780px)').matches?'0 208 470 251':'0 0 470 540');$('street').setAttribute('preserveAspectRatio',matchMedia('(max-width:780px)').matches?'none':'xMidYMid slice')};
+layout();window.addEventListener('resize',layout);paint(false);
+</script>
+</html>
